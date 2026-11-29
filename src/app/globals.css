@@ -25,8 +25,6 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   line-height: 1.6;
-  /* Reserve space for sticky booking bar */
-  padding-bottom: 68px;
   overflow-x: hidden;
 }
 
@@ -589,6 +587,14 @@ select.form-input {
   .form-grid-2 { grid-template-columns: 1fr; }
   .desktop-only { display: none !important; }
   .mobile-only { display: flex !important; }
+  /* Reserve space for the sticky mobile booking bar (page.tsx's .mobile-only
+     fixed bar) only at the breakpoint where it's actually shown — unlike the
+     previous unconditional body rule, this doesn't leave unused space below
+     the footer on desktop. env(safe-area-inset-bottom) covers the home-
+     indicator area on notched phones (iPhone X and later), where the bar's
+     real height exceeds a flat 68px and could otherwise cover the footer's
+     last links. */
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   /* WhatsAppFloat: show its label on mobile without relying on :hover (which
      never fires on touch). Desktop hover-expand behavior is untouched since
      this rule only applies at this breakpoint. */
